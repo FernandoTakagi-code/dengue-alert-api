@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node --import tsx --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
+    "verificar:previsao": "tsx scripts/verificar-python.ts",
     "dev": "tsx watch src/server.ts"
   },
   "keywords": [],

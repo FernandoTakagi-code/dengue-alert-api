@@ -62,6 +62,16 @@ npx prisma generate
 npm run typecheck
 ```
 
+Com o FastAPI iniciado e o artefato real disponível, teste a chamada entre os
+dois serviços sem depender de banco nem e-mail:
+
+```powershell
+npm run verificar:previsao
+```
+
+Esse comando usa o mesmo cliente da aplicação e imprime as previsões reais,
+incluindo datas e limitações. Não inicia o agendador de alertas.
+
 Para testar a aplicação completa, configure as variáveis já exigidas no projeto,
 inicie o Python após coletar e treinar e execute `npm run dev`. Consulte a nova
 rota, pare apenas o Python e repita: deve retornar 503 dentro do tempo limite.
