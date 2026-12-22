@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import {dengueRouter} from "./routes/dengue.routes.js"
 import { iniciarCron } from "./services/cron.service.js";
 import { executarVerificacao } from "./services/cron.service.js";
+import { criarRoteadorPrevisao } from "./routes/previsao.routes.js";
 
 dotenv.config(); // carrega as variáveis do .env para process.env
 
@@ -19,6 +20,7 @@ app.get("/admin/executar-verificacao", async (_req, res) => {
   res.json({ message: "Verificação executada — confira o terminal e o e-mail" });
 });
 
+app.use("/dengue", criarRoteadorPrevisao());
 app.use("/dengue", dengueRouter);
 
 iniciarCron();

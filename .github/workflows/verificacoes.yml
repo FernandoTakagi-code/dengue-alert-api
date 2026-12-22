@@ -1,0 +1,30 @@
+name: Testes da integracao de previsao
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://localhost:5432/teste
+    steps:
+      - name: Obter codigo
+        uses: actions/checkout@v4
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Instalar dependencias travadas
+        run: npm ci
+      - name: Gerar cliente Prisma sem conectar ao banco
+        run: npx prisma generate
+      - name: Verificar tipos
+        run: npm run typecheck
+      - name: Testar contrato, indisponibilidade e tempo limite
+        run: npm test

@@ -1,5 +1,8 @@
 # 🦟 Dengue Alert API
 
+> Integração experimental de previsão em branch separada:
+> [configuração, contrato e testes](docs/previsao.md).
+
 API REST de monitoramento epidemiológico de dengue para Mogi das Cruzes — SP. O sistema coleta dados oficiais do [InfoDengue](https://info.dengue.mat.br/), analisa tendências de risco com base em múltiplos indicadores epidemiológicos e dispara alertas automáticos por e-mail quando a situação se torna crítica.
 
 
